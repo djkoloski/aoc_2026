@@ -11,6 +11,10 @@ pub use anyhow::{Context, Error, Result, bail};
 
 pub trait Input: Sized {
     fn parse_reader<R: BufRead>(reader: R) -> Result<Self>;
+
+    fn parse(s: &str) -> Result<Self> {
+        Self::parse_reader(s.as_bytes())
+    }
 }
 
 pub struct Lines<T> {
@@ -48,6 +52,27 @@ where
                 .trim_end_matches(['\n', '\r'])
                 .split(',')
                 .map(str::parse)
+                .collect::<Result<Vec<_>, _>>()?,
+        })
+    }
+}
+
+pub struct Chars<T> {
+    pub elements: Vec<T>,
+}
+
+impl<T: TryFrom<char>> Input for Chars<T>
+where
+    Error: From<T::Error>,
+{
+    fn parse_reader<R: BufRead>(mut reader: R) -> Result<Self> {
+        let mut contents = String::new();
+        reader.read_to_string(&mut contents)?;
+        Ok(Self {
+            elements: contents
+                .trim_end_matches(['\n', '\r'])
+                .chars()
+                .map(T::try_from)
                 .collect::<Result<Vec<_>, _>>()?,
         })
     }
