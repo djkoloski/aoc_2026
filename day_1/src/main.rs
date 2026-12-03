@@ -31,3 +31,41 @@ fn part_2(input: &Lines<usize>) -> usize {
 fn main() {
     solve(part_1, part_2).unwrap();
 }
+
+#[cfg(test)]
+mod tests {
+    use common::Input;
+
+    use super::*;
+
+    #[test]
+    fn sample() {
+        const INPUT: &str = "\
+            57\n\
+            57\n\
+            55\n\
+            57\n\
+            76\n\
+            78\n\
+            57\n\
+            45\n\
+            43\n\
+            78\n\
+            43\n\
+            76\n\
+            43\n\
+            78\n\
+            57\n\
+            45\n\
+            57\n\
+            76\n\
+            43\n\
+            43\n\
+            76\n\
+        ";
+
+        let input = Input::parse(INPUT).unwrap();
+        assert_eq!(part_1(&input), 186276);
+        assert_eq!(part_2(&input), 193050);
+    }
+}

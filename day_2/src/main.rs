@@ -71,42 +71,42 @@ mod tests {
     use super::*;
 
     #[test]
-    fn sample_1() {
+    fn part_1_sample_1() {
         assert_eq!(part_1(&Input::parse("obbvb").unwrap()), 16);
     }
 
     #[test]
-    fn sample_2() {
+    fn part_1_sample_2() {
         assert_eq!(part_1(&Input::parse("roygbv").unwrap()), 11);
     }
 
     #[test]
-    fn sample_3() {
+    fn part_1_sample_3() {
         assert_eq!(part_1(&Input::parse("vbgyor").unwrap()), 30);
     }
 
     #[test]
-    fn sample_4() {
+    fn part_1_sample_4() {
         assert_eq!(part_1(&Input::parse("vvvvvv").unwrap()), 35);
     }
 
     #[test]
-    fn sample_5() {
+    fn part_2_sample_1() {
         assert_eq!(part_2(&Input::parse("rybryb").unwrap()), 32);
     }
 
     #[test]
-    fn sample_6() {
+    fn part_2_sample_2() {
         assert_eq!(part_2(&Input::parse("vrvbvg").unwrap()), 33);
     }
 
     #[test]
-    fn sample_7() {
+    fn part_2_sample_3() {
         assert_eq!(part_2(&Input::parse("groovyyoyo").unwrap()), 55);
     }
 
     #[test]
-    fn sample_8() {
+    fn part_2_sample_4() {
         assert_eq!(part_2(&Input::parse("roybgvroygbvroygbv").unwrap()), 103);
     }
 }
