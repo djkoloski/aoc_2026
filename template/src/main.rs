@@ -1,10 +1,10 @@
 use common::Lines;
 
-fn part_1(_lines: &Lines<String>) -> usize {
+fn part_1(_input: &Lines<String>) -> usize {
     0
 }
 
-fn part_2(_lines: &Lines<String>) -> usize {
+fn part_2(_input: &Lines<String>) -> usize {
     0
 }
 
