@@ -51,6 +51,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "day_6"
+version = "0.1.0"
+dependencies = [
+ "common",
+]
+
+[[package]]
 name = "day_n"
 version = "0.1.0"
 dependencies = [
